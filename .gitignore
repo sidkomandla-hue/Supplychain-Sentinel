@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and dependency output
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE and operating-system temporary files
+.idea/
+.vs/
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
