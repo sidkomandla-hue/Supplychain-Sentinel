@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trustverify-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-supplychain_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me_in_env}
+      POSTGRES_DB: ${DB_NAME:-supplychain_sentinel}
+    volumes:
+      - trustverify_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-supplychain_app} -d ${DB_NAME:-supplychain_sentinel}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - trustverify_net
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: trustverify-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USER: ${DB_USER:-supplychain_app}
+      DB_PASSWORD: ${DB_PASSWORD:-change_me_in_env}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-supplychain_sentinel}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY must be set in .env}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+    ports:
+      - "8001:8001"
+    volumes:
+      - trustverify_evidence:/app/evidence
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8001"
+    networks:
+      - trustverify_net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: trustverify-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    networks:
+      - trustverify_net
+
+volumes:
+  trustverify_pgdata:
+  trustverify_evidence:
+
+networks:
+  trustverify_net:
+    driver: bridge

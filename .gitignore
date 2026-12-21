@@ -27,3 +27,13 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Temporary package builds & local SQLite databases
+temp_packages/
+*.db
+*.sqlite3
+
+# Runtime uploaded evidence artifacts (keep evidence/samples/ tracked)
+evidence/sboms/*
+evidence/vex/*
+!evidence/sboms/.gitkeep
+!evidence/vex/.gitkeep
