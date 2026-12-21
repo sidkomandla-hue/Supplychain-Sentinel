@@ -1,0 +1,85 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-07T08:00:00Z",
+    "tools": [
+      {
+        "vendor": "OWASP",
+        "name": "CycloneDX-CLI",
+        "version": "0.24.2"
+      }
+    ],
+    "supplier": {
+      "name": "CloudScale Systems International",
+      "url": "https://www.cloudscale-systems.com",
+      "contact": [
+        {
+          "name": "Security Incident Response Team",
+          "email": "security@cloudscale-systems.com"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "CloudScale Gateway Service",
+      "version": "4.2.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "group": "org.springframework.boot",
+      "name": "spring-boot-starter-web",
+      "version": "3.2.4",
+      "description": "Spring Boot Starter Web Framework",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web@3.2.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.17.0",
+      "description": "General data-binding functionality for Jackson",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.17.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f4e6b216973347b77ee47590d98471542f746ebc60548480352df049f7e8a93"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-handler",
+      "version": "4.1.108.Final",
+      "description": "Netty Asynchronous Event-driven Network Application Framework",
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.108.Final"
+    },
+    {
+      "type": "library",
+      "group": "org.apache.logging.log4j",
+      "name": "log4j-api",
+      "version": "2.23.1",
+      "description": "The Apache Log4j Logging Framework API",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.23.1"
+    },
+    {
+      "type": "library",
+      "group": "org.openssl",
+      "name": "openssl-crypto",
+      "version": "3.3.0",
+      "description": "Cryptography and SSL/TLS Toolkit",
+      "purl": "pkg:generic/openssl@3.3.0"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://trustverify.local/vex/sample-openvex-2026-001",
+  "author": "Apache Security Response Team",
+  "timestamp": "2026-12-09T10:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2021-44228",
+        "description": "Apache Log4j2 JNDI lookup Remote Code Execution (Log4Shell)"
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "JndiLookup.class removed during hardened container build and formatMsgNoLookups enforced."
+    }
+  ]
+}

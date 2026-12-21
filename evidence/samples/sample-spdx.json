@@ -1,0 +1,62 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "Embedded-IoT-Sensor-Hub",
+  "documentNamespace": "https://spdx.org/spdxdocs/embedded-iot-hub-2026-v1.0",
+  "creationInfo": {
+    "creators": [
+      "Tool: SPDX-Tools-2.3.0",
+      "Organization: Nordic & STM Solutions AG"
+    ],
+    "created": "2026-11-07T08:15:00Z",
+    "creatorComment": "Nordic & STM Solutions AG"
+  },
+  "packages": [
+    {
+      "name": "FreeRTOS-Kernel",
+      "SPDXID": "SPDXRef-Package-FreeRTOS",
+      "versionInfo": "10.5.1",
+      "packageFileName": "FreeRTOS-Kernel-10.5.1.tar.gz",
+      "supplier": "Organization: Amazon Web Services",
+      "originator": "Organization: FreeRTOS Project",
+      "description": "Real-time operating system for microcontrollers",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4a5c689912be21cf3e098dfc476591b24471928374a5829104859a7491028475"
+        }
+      ]
+    },
+    {
+      "name": "mbedTLS-Embedded",
+      "SPDXID": "SPDXRef-Package-mbedtls",
+      "versionInfo": "3.5.2",
+      "packageFileName": "mbedtls-3.5.2.tar.gz",
+      "supplier": "Organization: TrustedFirmware.org",
+      "description": "Lightweight SSL/TLS library for constrained embedded systems",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "91a84f37829281a94bc720183749502847192038475819203948571029384719"
+        }
+      ]
+    },
+    {
+      "name": "STM32F4-HAL-Drivers",
+      "SPDXID": "SPDXRef-Package-stm32hal",
+      "versionInfo": "1.28.0",
+      "packageFileName": "stm32f4_hal_drivers.zip",
+      "supplier": "Organization: STMicroelectronics",
+      "description": "Hardware Abstraction Layer for STM32F4 microcontrollers"
+    },
+    {
+      "name": "lwIP-TCP-IP-Stack",
+      "SPDXID": "SPDXRef-Package-lwip",
+      "versionInfo": "2.2.0",
+      "packageFileName": "lwip-2.2.0.tar.gz",
+      "supplier": "Organization: lwIP Project",
+      "description": "Lightweight TCP/IP protocol suite"
+    }
+  ]
+}
