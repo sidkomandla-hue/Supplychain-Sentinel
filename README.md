@@ -1,6 +1,6 @@
 # SupplyChain Sentinel: TrustVerify
 
-**M.Sc. Cyber Security & Cyber Law Capstone Project** — Marwadi University, Faculty of Computer Applications (FCA), Rajkot  
+**M.Sc. Cyber Security & Cyber Law Capstone Project** - Marwadi University, Faculty of Computer Applications (FCA), Rajkot  
 **Candidate:** Komandla Siddartha Reddy (`92500565046`)  
 **Internal Guide:** Raviraj Sinh Padhiar | **External Guide:** Cheekiri Venkata Murali Krishna
 
@@ -19,7 +19,7 @@ SupplyChain Sentinel (**TrustVerify**) is a full-stack cybersecurity and cyber-l
 - **Blast Radius & Smart Cleanup** - Bidirectional many-to-many supplier–component dependency tracing, **Smart Orphan Cleanup** on supplier deletion (`?cascade_orphans=true` keeps shared components), and bulk orphan cleanup (`DELETE /api/v1/components/orphans`).
 - **Continuous SOC Monitoring & HMAC Webhooks** - Automated sweeps raise `ThreatAlert` entries for threshold breaches, CISA KEV exposure, tampered artifacts, and expired evidence, with `sha256=<HMAC>` signed webhook dispatch.
 - **Signed Legal Compliance Certificates** - Zero-dependency pure-Python PDF 1.4 generator mapped to **IT Act Sec. 65B**, **BSA Sec. 63**, **NIST SP 800-218 (SSDF)**, **NIST SP 800-161**, and **EU CRA**, with canonical SHA-256 + HMAC-SHA256 verification via `POST /api/v1/certificates/verify`.
-- **OWASP Hardening** — Environment-configurable `CORS_ALLOWED_ORIGINS` and HTTP security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Cache-Control: no-store` on `/api/*`).
+- **OWASP Hardening** - Environment-configurable `CORS_ALLOWED_ORIGINS` and HTTP security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Cache-Control: no-store` on `/api/*`).
 
 ---
 
