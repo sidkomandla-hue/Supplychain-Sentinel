@@ -7,6 +7,7 @@ import { ComponentList } from './components/ComponentList';
 import { RelationshipMapper } from './components/RelationshipMapper';
 import { ComplianceView } from './components/ComplianceView';
 import { SecurityOpsCenter } from './components/SecurityOpsCenter';
+import { TabGuide } from './components/TabGuide';
 import { AddSupplierModal } from './components/AddSupplierModal';
 import { AddComponentModal } from './components/AddComponentModal';
 import { LinkComponentModal } from './components/LinkComponentModal';
@@ -328,6 +329,8 @@ export const App: React.FC = () => {
             SOC Threat Ops &amp; Certificates
           </button>
         </div>
+
+        <TabGuide tab={activeTab} />
 
         {/* Tab 1: Overview */}
         {activeTab === 'overview' && (
