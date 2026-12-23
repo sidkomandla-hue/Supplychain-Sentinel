@@ -1,0 +1,31 @@
+databases:
+  - name: trustverify-db
+    plan: free
+    databaseName: supplychain_sentinel
+    user: supplychain_app
+
+services:
+  - type: web
+    name: trustverify-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trustverify-db
+          property: connectionString
+      - key: AUTH_SECRET_KEY
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:3000
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: BOOTSTRAP_ADMIN_USERNAME
+        value: admin
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: NVD_API_KEY
+        sync: false

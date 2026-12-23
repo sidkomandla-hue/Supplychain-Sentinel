@@ -34,7 +34,8 @@ import {
   CertificateVerificationResponse,
 } from '../types';
 
-const API_BASE = '/api/v1';
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+const API_BASE = `${API_ORIGIN}/api/v1`;
 const ACCESS_TOKEN_KEY = 'supplychain_access_token';
 
 export function getAccessToken(): string | null {
@@ -295,12 +296,12 @@ export async function unlinkSupplierComponent(supplierId: string, componentId: s
 }
 
 export async function checkLiveHealth(): Promise<HealthStatus> {
-  const res = await fetch('/health/live');
+  const res = await fetch(`${API_ORIGIN}/health/live`);
   return res.json();
 }
 
 export async function checkReadyHealth(): Promise<HealthStatus> {
-  const res = await fetch('/health/ready');
+  const res = await fetch(`${API_ORIGIN}/health/ready`);
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(errorData.detail || `Readiness check failed: ${res.statusText}`);

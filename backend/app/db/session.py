@@ -16,6 +16,10 @@ DB_NAME = os.getenv("DB_NAME")
 
 DATABASE_URL_ENV = os.getenv("DATABASE_URL")
 if DATABASE_URL_ENV:
+    if DATABASE_URL_ENV.startswith("postgres://"):
+        DATABASE_URL_ENV = "postgresql+psycopg://" + DATABASE_URL_ENV[len("postgres://") :]
+    elif DATABASE_URL_ENV.startswith("postgresql://"):
+        DATABASE_URL_ENV = "postgresql+psycopg://" + DATABASE_URL_ENV[len("postgresql://") :]
     DATABASE_URL: URL | str = DATABASE_URL_ENV
 elif all([DB_USER, DB_PASSWORD, DB_NAME]):
     DATABASE_URL = URL.create(

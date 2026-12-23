@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import logging
 import os
 
@@ -23,7 +24,9 @@ from app.api.routes.suppliers import router as suppliers_router
 from app.api.routes.threat_feeds import router as threat_feeds_router
 from app.api.routes.vex import router as vex_router
 from app.api.routes.vulnerabilities import router as vulnerabilities_router
-from app.db.session import get_db
+from app.db.session import SessionLocal, get_db
+from app.models.user import UserRole
+from app.services.auth_service import UserConflict, create_user
 from app.services.exceptions import (
     InvalidAssociationReference,
     InvalidResourceInput,
@@ -33,7 +36,30 @@ from app.services.exceptions import (
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="SupplyChain Sentinel: TrustVerify")
+
+def _bootstrap_admin_from_env() -> None:
+    """Idempotently create an initial admin user when cloud bootstrap env vars are provided."""
+    username = os.getenv("BOOTSTRAP_ADMIN_USERNAME", "").strip()
+    password = os.getenv("BOOTSTRAP_ADMIN_PASSWORD", "")
+    if not username or not password:
+        return
+    with SessionLocal() as db:
+        try:
+            create_user(db, username, password, role=UserRole.ADMIN)
+            logger.info("Bootstrapped initial admin account '%s' from environment.", username)
+        except UserConflict:
+            pass
+        except Exception as exc:
+            logger.warning("Admin bootstrap skipped: %s", exc)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _bootstrap_admin_from_env()
+    yield
+
+
+app = FastAPI(title="SupplyChain Sentinel: TrustVerify", lifespan=lifespan)
 
 _raw_origins = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
 _allowed_origins = [origin.strip() for origin in _raw_origins.split(",") if origin.strip()]
