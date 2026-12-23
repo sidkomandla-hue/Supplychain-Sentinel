@@ -618,50 +618,6 @@ tr:hover td {
   margin-top: 24px;
 }
 
-/* Tab Guide (purpose banner shown on every tab) */
-.tab-guide {
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.06));
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 12px;
-}
-.tab-guide-step {
-  display: flex;
-  align-items: center;
-  align-self: center;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.38);
-  color: #7dd3fc;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
-}
-.tab-guide-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #f8fafc;
-}
-.tab-guide-text {
-  font-size: 12.5px;
-  color: #cbd5e1;
-  margin-top: 2px;
-}
-.tab-guide-hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 12px;
-  color: #7dd3fc;
-}
-
 /* Empty State */
 .empty-state {
   text-align: center;
@@ -673,4 +629,168 @@ tr:hover td {
   height: 48px;
   margin-bottom: 12px;
   color: var(--border-card);
+}
+
+
+/* ==========================================================
+   UI POLISH: colour accents + motion (CSS only)
+   ========================================================== */
+
+/* Slow drifting aurora behind the whole app */
+@keyframes auroraShift {
+  0%   { background-position: 0% 0%, 100% 0%, 50% 100%; }
+  50%  { background-position: 20% 30%, 80% 20%, 40% 80%; }
+  100% { background-position: 0% 0%, 100% 0%, 50% 100%; }
+}
+body {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 5%, rgba(37, 99, 235, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(168, 85, 247, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 105%, rgba(16, 185, 129, 0.10), transparent 65%);
+  background-size: 140% 140%, 140% 140%, 140% 140%;
+  animation: auroraShift 28s ease-in-out infinite;
+}
+
+/* Page content fades and slides in on every tab change */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.container > *:not(.tab-bar) {
+  animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Header: animated gradient underline */
+@keyframes flowLine {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.header {
+  border-bottom: none;
+  position: sticky;
+}
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #a855f7, #10b981, #2563eb);
+  background-size: 200% 100%;
+  animation: flowLine 7s linear infinite;
+  opacity: 0.85;
+}
+
+/* Logo badge gently pulses */
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 4px 16px rgba(37, 99, 235, 0.40); }
+  50%      { box-shadow: 0 4px 26px rgba(56, 189, 248, 0.65); }
+}
+.logo-badge { animation: logoGlow 3.6s ease-in-out infinite; }
+
+/* Tabs: each tab gets its own accent colour when active */
+.tab-btn:nth-child(1).active { background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(56, 189, 248, 0.18)); border-color: rgba(56, 189, 248, 0.5); }
+.tab-btn:nth-child(2).active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(52, 211, 153, 0.14)); border-color: rgba(52, 211, 153, 0.5); color: #d1fae5; }
+.tab-btn:nth-child(3).active { background: linear-gradient(135deg, rgba(139, 92, 246, 0.32), rgba(167, 139, 250, 0.14)); border-color: rgba(167, 139, 250, 0.5); color: #ede9fe; }
+.tab-btn:nth-child(4).active { background: linear-gradient(135deg, rgba(245, 158, 11, 0.30), rgba(251, 191, 36, 0.14)); border-color: rgba(251, 191, 36, 0.5); color: #fef3c7; }
+.tab-btn:nth-child(5).active { background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(34, 211, 238, 0.14)); border-color: rgba(34, 211, 238, 0.5); color: #cffafe; }
+.tab-btn:nth-child(6).active { background: linear-gradient(135deg, rgba(239, 68, 68, 0.30), rgba(251, 113, 133, 0.14)); border-color: rgba(251, 113, 133, 0.5); color: #ffe4e6; }
+.tab-btn.active svg { filter: drop-shadow(0 0 5px currentColor); }
+.tab-btn svg { transition: transform 0.2s ease; }
+.tab-btn:hover svg { transform: scale(1.15) rotate(-4deg); }
+
+/* KPI cards: coloured top bar per card, staggered entrance, glowing hover */
+.stat-card { animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stat-card:nth-child(1) { animation-delay: 0.04s; }
+.stat-card:nth-child(2) { animation-delay: 0.10s; }
+.stat-card:nth-child(3) { animation-delay: 0.16s; }
+.stat-card:nth-child(4) { animation-delay: 0.22s; }
+.stat-card:nth-child(5) { animation-delay: 0.28s; }
+
+.stat-card:nth-child(1)::before { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+.stat-card:nth-child(2)::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, #059669, #34d399); }
+.stat-card:nth-child(4)::before { background: linear-gradient(90deg, #dc2626, #fb923c); }
+.stat-card:nth-child(5)::before { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+
+.stat-card:nth-child(1):hover { box-shadow: 0 12px 30px rgba(37, 99, 235, 0.28); border-color: rgba(56, 189, 248, 0.45); }
+.stat-card:nth-child(2):hover { box-shadow: 0 12px 30px rgba(124, 58, 237, 0.28); border-color: rgba(167, 139, 250, 0.45); }
+.stat-card:nth-child(3):hover { box-shadow: 0 12px 30px rgba(5, 150, 105, 0.28); border-color: rgba(52, 211, 153, 0.45); }
+.stat-card:nth-child(4):hover { box-shadow: 0 12px 30px rgba(220, 38, 38, 0.30); border-color: rgba(251, 146, 60, 0.45); }
+.stat-card:nth-child(5):hover { box-shadow: 0 12px 30px rgba(8, 145, 178, 0.28); border-color: rgba(34, 211, 238, 0.45); }
+
+/* Light sweep across the KPI top bar */
+@keyframes barSweep {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: barSweep 5.5s ease-in-out infinite;
+}
+.stat-card:nth-child(2)::after { animation-delay: 0.6s; }
+.stat-card:nth-child(3)::after { animation-delay: 1.2s; }
+.stat-card:nth-child(4)::after { animation-delay: 1.8s; }
+.stat-card:nth-child(5)::after { animation-delay: 2.4s; }
+
+/* Cards lift and glow softly on hover */
+.card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(56, 189, 248, 0.08);
+}
+
+/* Primary buttons: shimmer on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn:hover:not(:disabled)::after { left: 130%; }
+.btn-secondary::after, .btn-danger::after { display: none; }
+
+/* Table rows: coloured left edge on hover */
+tbody tr { transition: background 0.15s ease; }
+tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 #38bdf8; }
+
+/* Status badges: soft glow */
+.status-badge.active { box-shadow: 0 0 10px rgba(16, 185, 129, 0.25); }
+.status-badge.under_review, .status-badge.deprecated { box-shadow: 0 0 10px rgba(245, 158, 11, 0.25); }
+.status-badge.inactive, .status-badge.retired { box-shadow: 0 0 10px rgba(239, 68, 68, 0.25); }
+
+/* Modals pop in */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-overlay { animation: fadeIn 0.2s ease both; }
+.modal-content { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Login card: gradient border + entrance */
+.login-card { animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
