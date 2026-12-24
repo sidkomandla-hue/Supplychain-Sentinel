@@ -34,7 +34,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({
             </div>
             <Building2 style={{ color: '#38bdf8', opacity: 0.8 }} />
           </div>
-          <div className="stat-desc">Authoritative third-party vendor entities</div>
+          <div className="stat-desc">Registered vendors</div>
         </div>
 
         <div className="stat-card">
@@ -72,7 +72,7 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({
             </div>
             <Award style={{ color: '#34d399', opacity: 0.8 }} />
           </div>
-          <div className="stat-desc">Platform-wide composite supplier trustworthiness</div>
+          <div className="stat-desc">Average across all suppliers</div>
         </div>
 
         <div className="stat-card">
@@ -165,10 +165,10 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({
           </div>
           <div>
             <div style={{ fontWeight: 600, color: '#f8fafc', fontSize: '14px' }}>
-              Dynamic Vulnerability & Threat Intelligence Engine (NVD / OSV.dev)
+              Live Threat Intelligence (NVD / OSV)
             </div>
             <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-              Continuous correlation of HBOM and SBOM software packages against NIST NVD advisories.
+              Checks every component against known vulnerabilities.
             </div>
           </div>
         </div>

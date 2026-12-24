@@ -146,7 +146,7 @@ export const ComplianceView: React.FC<ComplianceViewProps> = ({ onDataIngested, 
           </h2>
         </div>
         <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.6 }}>
-          Review supply-chain inventory and evidence capabilities mapped to selected cybersecurity standards. This view is informational and does not provide a legal assessment or certify compliance.
+          Supply-chain inventory and evidence mapped to selected cybersecurity standards (informational, not a legal certification).
         </p>
       </div>
 

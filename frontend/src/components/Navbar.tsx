@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Database, Radio, LogOut, Users, ClipboardList } from 'lucide-react';
+import { Shield, Database, LogOut, Users, ClipboardList } from 'lucide-react';
 import { AuthUser, HealthStatus } from '../types';
 
 interface NavbarProps {
@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
         <div>
           <div className="logo-title">SupplyChain Sentinel</div>
-          <div className="logo-sub">TrustVerify Platform • M.Sc. Cyber Security & Cyber Law</div>
+          <div className="logo-sub">TrustVerify</div>
         </div>
       </div>
 
@@ -46,18 +46,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           title="Click to re-verify backend readiness"
         >
           <span className="health-dot"></span>
-          <span>Backend readiness: {readinessLabel}</span>
+          <span>{readinessLabel}</span>
           <Database style={{ width: '14px', height: '14px', opacity: 0.8 }} />
         </div>
 
-        <button
-          className="btn btn-secondary"
-          onClick={onRefreshHealth}
-          style={{ padding: '6px 12px', fontSize: '12px' }}
-        >
-          <Radio style={{ width: '13px', height: '13px' }} />
-          Probe
-        </button>
         <span className="signed-in-user">{user.username}</span>
         {user.role === 'admin' && (
           <>

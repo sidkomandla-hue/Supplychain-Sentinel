@@ -343,11 +343,11 @@ export const App: React.FC = () => {
               isScanningFleet={isScanningFleet}
             />
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+            <div style={{ marginBottom: '24px' }}>
               {/* Quick Actions */}
               <div className="card">
                 <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: '#fff', marginBottom: '12px' }}>
-                  Quick Operational Actions
+                  Quick Actions
                 </h3>
                 {canWriteSupplyChain && <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <button className="btn" onClick={() => {
@@ -372,27 +372,6 @@ export const App: React.FC = () => {
                     + Map Supply Chain Link
                   </button>
                 </div>}
-              </div>
-
-              {/* Security Telemetry */}
-              <div className="card">
-                <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: '#fff', marginBottom: '12px' }}>
-                  System Status & Controls
-                </h3>
-                <div style={{ fontSize: '13px', color: '#cbd5e1', lineHeight: '1.6' }}>
-                  <div>
-                    Database readiness:{' '}
-                    <strong style={{ color: health?.status === 'ok' ? '#34d399' : '#f87171' }}>
-                      {health?.status === 'ok'
-                        ? health.database ?? 'API available'
-                        : health?.status === 'error'
-                          ? 'Unavailable'
-                          : 'Checking...'}
-                    </strong>
-                  </div>
-                  <div>Referential protection: <strong style={{ color: '#38bdf8' }}>Related records cannot be deleted</strong></div>
-                  <div>Standards mapping: <strong style={{ color: '#a78bfa' }}>Informational; not a compliance certification</strong></div>
-                </div>
               </div>
             </div>
 
